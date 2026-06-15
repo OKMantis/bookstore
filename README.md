@@ -1,24 +1,55 @@
-# README
+# Bookstore
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Rails 8.1 practice app exploring Active Record associations, N+1 query detection, counter caches, and caching patterns.
 
-Things you may want to cover:
+## Domain
 
-* Ruby version
+Three models with a simple hierarchy:
 
-* System dependencies
+```
+Author
+  └── has_many :books
+        └── has_many :reviews (counter_cache: true)
+```
 
-* Configuration
+- **Author** — name, bio
+- **Book** — title, year, author_id, reviews_count (counter cache)
+- **Review** — body, rating, book_id
 
-* Database creation
+## Tech Stack
 
-* Database initialization
+- **Ruby** 3.3.5
+- **Rails** 8.1
+- **Database** SQLite (development), Solid Cache / Solid Queue / Solid Cable
+- **Frontend** Hotwire (Turbo + Stimulus), Importmap, Propshaft
+- **N+1 detection** Bullet (development)
 
-* How to run the test suite
+## Setup
 
-* Services (job queues, cache servers, search engines, etc.)
+```bash
+bundle install
+bin/rails db:create db:migrate db:seed
+bin/dev
+```
 
-* Deployment instructions
+App runs at `http://localhost:3000`.
 
-* ...
+## Key Concepts Practiced
+
+- `includes` eager loading to avoid N+1 queries (`Author.includes(:books).all`)
+- `counter_cache: true` on `Review` to maintain `books.reviews_count` without counting queries
+- `dependent: :destroy` cascade on associations
+- Russian Doll / fragment caching on reviews
+
+## Tests
+
+```bash
+bin/rails test
+```
+
+## Routes
+
+| Path | Controller#Action | Description |
+|------|-------------------|-------------|
+| `GET /` | `authors#index` | List all authors with books |
+| `GET /up` | `rails/health#show` | Health check |
