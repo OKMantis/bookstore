@@ -3,6 +3,13 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  config.after_initialize do
+    Bullet.enable = true
+    Bullet.alert = true
+    Bullet.rails_logger = true
+    Bullet.add_footer = true # shows warnings in browser
+  end
+
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
 

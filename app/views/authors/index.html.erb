@@ -1,0 +1,7 @@
+<% @authors.each do |author| %>
+  <h2><%= author.name %></h2>
+  <% author.books.each do |book| %> <!-- extra query per author -->
+    <p><%= book.title %></p>
+    <%= book.reviews.count %> <!-- extra query per book -->
+  <% end %>
+<% end %>
