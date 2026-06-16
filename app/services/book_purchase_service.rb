@@ -21,7 +21,7 @@ class BookPurchaseService
       )
     end
 
-    UserMailer.purchase_confirmation(@user, @book).deliver_later
+    # UserMailer.purchase_confirmation(@user, @book).deliver_later
     success(order)
   end
 

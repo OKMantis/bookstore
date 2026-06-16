@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_16_171830) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_173746) do
   create_table "authors", force: :cascade do |t|
     t.string "bio"
     t.datetime "created_at", null: false
@@ -21,11 +21,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_16_171830) do
   create_table "books", force: :cascade do |t|
     t.integer "author_id", null: false
     t.datetime "created_at", null: false
+    t.decimal "price"
     t.integer "reviews_count", default: 0
+    t.integer "stock_count"
     t.string "title"
     t.datetime "updated_at", null: false
     t.integer "year"
     t.index ["author_id"], name: "index_books_on_author_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.integer "book_id", null: false
+    t.datetime "created_at", null: false
+    t.string "decimal"
+    t.integer "quantity"
+    t.string "total"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["book_id"], name: "index_orders_on_book_id"
+    t.index ["user_id"], name: "index_orders_on_user_id"
   end
 
   create_table "reviews", force: :cascade do |t|
@@ -46,5 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_16_171830) do
   end
 
   add_foreign_key "books", "authors"
+  add_foreign_key "orders", "books"
+  add_foreign_key "orders", "users"
   add_foreign_key "reviews", "books"
 end

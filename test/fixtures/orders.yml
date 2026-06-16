@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  book: one
+  quantity: 1
+  total: MyString
+  decimal: MyString
+
+two:
+  book: two
+  quantity: 1
+  total: MyString
+  decimal: MyString
