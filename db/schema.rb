@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_15_212707) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_16_171830) do
   create_table "authors", force: :cascade do |t|
     t.string "bio"
     t.datetime "created_at", null: false
@@ -35,6 +35,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_15_212707) do
     t.integer "rating"
     t.datetime "updated_at", null: false
     t.index ["book_id"], name: "index_reviews_on_book_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.boolean "loyalty_member"
+    t.string "name"
+    t.datetime "updated_at", null: false
   end
 
   add_foreign_key "books", "authors"
